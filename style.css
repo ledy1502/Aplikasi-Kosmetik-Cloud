@@ -1,6 +1,7 @@
 :root {
   --primary: #db2777;
-  --primary-hover: #be185d;
+  --primary-dark: #9d174d;
+  --primary-light: #fce7f3;
   --bg-light: #fdf2f8;
   --surface: #ffffff;
   --text-dark: #1f2937;
@@ -12,7 +13,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -24,47 +25,182 @@ body {
   display: none !important;
 }
 
-/* --- Halaman Login --- */
-.auth-container {
+/* ================= HALAMAN LOGIN BARU ================= */
+.auth-wrapper {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fbcfe8 0%, #fdf2f8 50%, #e0e7ff 100%);
 }
 
-.auth-card {
-  background: var(--surface);
-  padding: 2.5rem;
-  border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(219, 39, 119, 0.1);
+.auth-box {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  max-width: 900px;
   width: 100%;
-  max-width: 380px;
-  text-align: center;
+  background: var(--surface);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(219, 39, 119, 0.2);
 }
 
-.auth-card h2 {
-  color: var(--primary);
-  margin-bottom: 0.25rem;
+/* Panel Kiri */
+.auth-banner {
+  background: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  color: white;
 }
 
-.auth-card p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+.banner-overlay {
+  background: linear-gradient(to top, rgba(157, 23, 77, 0.92), rgba(219, 39, 119, 0.45));
+  padding: 2.5rem;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.pill-badge {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.banner-overlay h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+.banner-overlay p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.9;
   margin-bottom: 1.5rem;
 }
 
+.banner-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.banner-features div {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+}
+
+/* Panel Kanan Form */
+.auth-form-side {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-header {
+  margin-bottom: 2rem;
+}
+
+.auth-header h2 {
+  font-size: 1.65rem;
+  color: var(--text-dark);
+  margin-bottom: 0.35rem;
+}
+
+.auth-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .form-group {
-  text-align: left;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .form-group label {
   display: block;
   font-size: 0.85rem;
-  margin-bottom: 0.35rem;
   font-weight: 600;
+  margin-bottom: 0.4rem;
 }
 
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrap .icon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 0.95rem;
+}
+
+.input-icon-wrap input {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #e5e7eb;
+  transition: 0.2s;
+}
+
+.input-icon-wrap input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 0.5rem;
+  background: transparent;
+  padding: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.btn-lg {
+  height: 46px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  margin-top: 0.5rem;
+}
+
+.demo-hint {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.btn-demo {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.btn-demo:hover {
+  background: #fbcfe8;
+}
+
+/* ================= KOMPONEN UMUM ================= */
 input, select {
   width: 100%;
   padding: 0.65rem 0.85rem;
@@ -73,11 +209,6 @@ input, select {
   outline: none;
 }
 
-input:focus, select:focus {
-  border-color: var(--primary);
-}
-
-/* --- Tombol --- */
 button {
   cursor: pointer;
   border: none;
@@ -93,7 +224,7 @@ button {
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--primary-dark);
 }
 
 .btn-danger {
@@ -105,7 +236,7 @@ button {
   width: 100%;
 }
 
-/* --- Layout Utama --- */
+/* ================= LAYOUT UTAMA ================= */
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -146,7 +277,7 @@ button {
 }
 
 .nav-btn.active, .nav-btn:hover {
-  background: #fce7f3;
+  background: var(--primary-light);
   color: var(--primary);
 }
 
@@ -159,15 +290,15 @@ button {
   margin-bottom: 1.5rem;
 }
 
-/* --- Kartu & Grid --- */
 .card {
   background: var(--surface);
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   margin-bottom: 1.5rem;
 }
 
+/* ================= DASHBOARD ================= */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -191,7 +322,7 @@ button {
   margin-top: 0.5rem;
 }
 
-/* --- Kasir & Tabel --- */
+/* ================= KASIR & KATALOG BERGAMBAR ================= */
 .kasir-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -200,48 +331,114 @@ button {
 
 .katalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
 
 .item-katalog {
   border: 1px solid #f3f4f6;
-  padding: 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-katalog:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+.item-katalog img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  background: #fdf2f8;
+}
+
+.item-katalog-body {
+  padding: 0.85rem;
   text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .item-katalog h5 {
-  margin-bottom: 0.25rem;
+  font-size: 0.92rem;
+  margin-bottom: 0.2rem;
 }
 
 .item-katalog p {
   color: var(--primary);
   font-weight: bold;
   font-size: 0.9rem;
-  margin-bottom: 0.5rem;
+  margin: 0.4rem 0 0.6rem;
 }
 
 .cart-list {
   list-style: none;
   margin: 1rem 0;
-  max-height: 250px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
 .cart-list li {
   display: flex;
   justify-content: space-between;
-  padding: 0.5rem 0;
+  padding: 0.55rem 0;
   border-bottom: 1px solid #f3f4f6;
   font-size: 0.9rem;
 }
 
-.form-inline {
+/* ================= FORM & TABEL PRODUK (FOTO BARANG) ================= */
+.form-produk-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0.75rem;
+  align-items: center;
+}
+
+.foto-upload-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.foto-upload-group input[type="file"] {
+  display: none;
+}
+
+.file-label {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  border: 1px dashed var(--primary);
+}
+
+.foto-preview {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+.thumb-produk {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fdf2f8;
 }
 
 table {
@@ -253,6 +450,7 @@ th, td {
   text-align: left;
   padding: 0.75rem;
   border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
 }
 
 th {
@@ -261,7 +459,13 @@ th {
 }
 
 @media (max-width: 768px) {
-  .app-layout, .kasir-grid, .form-inline {
+  .auth-box {
+    grid-template-columns: 1fr;
+  }
+  .auth-banner {
+    display: none;
+  }
+  .app-layout, .kasir-grid {
     grid-template-columns: 1fr;
     flex-direction: column;
   }
