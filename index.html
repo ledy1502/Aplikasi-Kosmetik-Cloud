@@ -4,27 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GlowPOS Cloud - Sistem Penjualan Kosmetik</title>
-  <!-- Menghubungkan ke file CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ================= HALAMAN LOGIN ================= -->
-  <section id="login-page" class="auth-container">
-    <div class="auth-card">
-      <h2>GlowPOS Cloud</h2>
-      <p>Sistem Informasi Penjualan Kosmetik</p>
-      <form id="login-form">
-        <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="username" placeholder="Masukkan username (admin)" required>
+  <!-- ================= HALAMAN LOGIN BARU (SPLIT SCREEN) ================= -->
+  <section id="login-page" class="auth-wrapper">
+    <div class="auth-box">
+      <!-- Panel Kiri: Visual & Branding -->
+      <div class="auth-banner">
+        <div class="banner-overlay">
+          <span class="pill-badge">Cloud POS v2.0</span>
+          <h1>GlowPOS Beauty</h1>
+          <p>Kelola stok skincare, makeup, dan transaksi penjualan toko kosmetik Anda secara real-time dari mana saja.</p>
+          <div class="banner-features">
+            <div>✓ Sinkronisasi Cloud</div>
+            <div>✓ Katalog Bergambar</div>
+            <div>✓ Laporan Otomatis</div>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="password" placeholder="Masukkan password (123)" required>
+      </div>
+
+      <!-- Panel Kanan: Form Login -->
+      <div class="auth-form-side">
+        <div class="auth-header">
+          <h2>Selamat Datang 👋</h2>
+          <p>Silakan masuk ke akun kasir atau admin Anda</p>
         </div>
-        <button type="submit" class="btn-primary full-width">Masuk</button>
-      </form>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <div class="input-icon-wrap">
+              <span class="icon">👤</span>
+              <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="icon">🔒</span>
+              <input type="password" id="password" placeholder="Masukkan password" required>
+              <button type="button" class="toggle-pass" onclick="togglePassword()">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width btn-lg">Masuk ke Dashboard</button>
+        </form>
+
+        <div class="demo-hint">
+          <span>Akun Demo:</span>
+          <button type="button" class="btn-demo" onclick="isiDemo()">Isi Otomatis (admin / 123)</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -34,13 +67,13 @@
     <!-- Sidebar Navigasi -->
     <aside class="sidebar">
       <div class="brand">
-        <h3>GlowPOS</h3>
+        <h3>✨ GlowPOS</h3>
         <span class="badge-cloud">● Cloud Online</span>
       </div>
       <nav>
-        <button class="nav-btn active" onclick="showPage('dashboard')">Dashboard</button>
-        <button class="nav-btn" onclick="showPage('kasir')">Transaksi Kasir</button>
-        <button class="nav-btn" onclick="showPage('produk')">Data Produk</button>
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showPage('kasir', this)">🛒 Transaksi Kasir</button>
+        <button class="nav-btn" onclick="showPage('produk', this)">💄 Data Produk</button>
       </nav>
       <button class="btn-danger logout-btn" onclick="logout()">Keluar</button>
     </aside>
@@ -71,7 +104,7 @@
       <div id="page-kasir" class="page hidden">
         <h2>Transaksi Penjualan (POS)</h2>
         <div class="kasir-grid">
-          <!-- Katalog Produk -->
+          <!-- Katalog Produk Bergambar -->
           <div class="card">
             <h4>Pilih Produk Kosmetik</h4>
             <div id="katalog-list" class="katalog-grid"></div>
@@ -89,22 +122,33 @@
         </div>
       </div>
 
-      <!-- 3. DATA PRODUK (CRUD) -->
+      <!-- 3. DATA PRODUK (CRUD + FOTO BARANG) -->
       <div id="page-produk" class="page hidden">
         <h2>Manajemen Data Produk</h2>
         
         <!-- Form Tambah Produk -->
-        <div class="card form-inline">
-          <input type="text" id="prod-nama" placeholder="Nama Produk (cth: Serum Vitamin C)">
-          <select id="prod-kategori">
-            <option value="Skincare">Skincare</option>
-            <option value="Makeup">Makeup</option>
-            <option value="Bodycare">Bodycare</option>
-            <option value="Parfum">Parfum</option>
-          </select>
-          <input type="number" id="prod-harga" placeholder="Harga (Rp)">
-          <input type="number" id="prod-stok" placeholder="Stok">
-          <button class="btn-primary" onclick="tambahProduk()">+ Tambah</button>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">+ Tambah Produk Kosmetik Baru</h4>
+          <div class="form-produk-grid">
+            <input type="text" id="prod-nama" placeholder="Nama Produk (cth: Serum Vitamin C)">
+            <select id="prod-kategori">
+              <option value="Skincare">Skincare</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Bodycare">Bodycare</option>
+              <option value="Parfum">Parfum</option>
+            </select>
+            <input type="number" id="prod-harga" placeholder="Harga (Rp)">
+            <input type="number" id="prod-stok" placeholder="Stok">
+            
+            <!-- Input Foto Barang -->
+            <div class="foto-upload-group">
+              <label for="prod-foto-file" class="file-label">📷 Pilih Foto Barang</label>
+              <input type="file" id="prod-foto-file" accept="image/*" onchange="previewFoto(event)">
+              <img id="foto-preview" class="foto-preview hidden" alt="Preview">
+            </div>
+
+            <button class="btn-primary" onclick="tambahProduk()">Simpan Produk</button>
+          </div>
         </div>
 
         <!-- Tabel Produk -->
@@ -112,6 +156,7 @@
           <table>
             <thead>
               <tr>
+                <th>Foto</th>
                 <th>Nama Produk</th>
                 <th>Kategori</th>
                 <th>Harga</th>
@@ -127,7 +172,6 @@
     </main>
   </div>
 
-  <!-- Menghubungkan ke file JavaScript -->
   <script src="script.js"></script>
 </body>
 </html>
