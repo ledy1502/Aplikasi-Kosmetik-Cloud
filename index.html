@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowPOS Cloud - Sistem Penjualan Kosmetik</title>
+  <!-- Menghubungkan ke file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HALAMAN LOGIN ================= -->
+  <section id="login-page" class="auth-container">
+    <div class="auth-card">
+      <h2>GlowPOS Cloud</h2>
+      <p>Sistem Informasi Penjualan Kosmetik</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="Masukkan username (admin)" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Masukkan password (123)" required>
+        </div>
+        <button type="submit" class="btn-primary full-width">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APLIKASI UTAMA ================= -->
+  <div id="main-app" class="app-layout hidden">
+    
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>GlowPOS</h3>
+        <span class="badge-cloud">● Cloud Online</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showPage('dashboard')">Dashboard</button>
+        <button class="nav-btn" onclick="showPage('kasir')">Transaksi Kasir</button>
+        <button class="nav-btn" onclick="showPage('produk')">Data Produk</button>
+      </nav>
+      <button class="btn-danger logout-btn" onclick="logout()">Keluar</button>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="content">
+      
+      <!-- 1. DASHBOARD -->
+      <div id="page-dashboard" class="page">
+        <h2>Dashboard Ringkasan</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Pendapatan</span>
+            <h3 id="stat-pendapatan">Rp 0</h3>
+          </div>
+          <div class="stat-card">
+            <span>Total Transaksi</span>
+            <h3 id="stat-transaksi">0</h3>
+          </div>
+          <div class="stat-card">
+            <span>Total Jenis Produk</span>
+            <h3 id="stat-produk">0</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TRANSAKSI KASIR -->
+      <div id="page-kasir" class="page hidden">
+        <h2>Transaksi Penjualan (POS)</h2>
+        <div class="kasir-grid">
+          <!-- Katalog Produk -->
+          <div class="card">
+            <h4>Pilih Produk Kosmetik</h4>
+            <div id="katalog-list" class="katalog-grid"></div>
+          </div>
+
+          <!-- Keranjang Belanja -->
+          <div class="card">
+            <h4>Keranjang Belanja</h4>
+            <ul id="cart-list" class="cart-list"></ul>
+            <div class="cart-summary">
+              <p>Total: <strong id="cart-total">Rp 0</strong></p>
+              <button class="btn-primary full-width" onclick="checkout()">Proses Pembayaran</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. DATA PRODUK (CRUD) -->
+      <div id="page-produk" class="page hidden">
+        <h2>Manajemen Data Produk</h2>
+        
+        <!-- Form Tambah Produk -->
+        <div class="card form-inline">
+          <input type="text" id="prod-nama" placeholder="Nama Produk (cth: Serum Vitamin C)">
+          <select id="prod-kategori">
+            <option value="Skincare">Skincare</option>
+            <option value="Makeup">Makeup</option>
+            <option value="Bodycare">Bodycare</option>
+            <option value="Parfum">Parfum</option>
+          </select>
+          <input type="number" id="prod-harga" placeholder="Harga (Rp)">
+          <input type="number" id="prod-stok" placeholder="Stok">
+          <button class="btn-primary" onclick="tambahProduk()">+ Tambah</button>
+        </div>
+
+        <!-- Tabel Produk -->
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-produk"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Menghubungkan ke file JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
